@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.system_generated/
+scratch/
+target204.txt
+replacement204.txt
+page_preview.png
+final_hero_preview.png
+updated_page_preview.png
