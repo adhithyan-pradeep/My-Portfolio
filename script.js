@@ -2,55 +2,33 @@
 // Mobile Navigation Menu Toggle
 // ==========================================================================
 const navToggle = document.getElementById('nav-toggle');
-const navMenu = document.querySelector('.nav-menu');
+const navMenu = document.getElementById('nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
 
 if (navToggle) {
     navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        const icon = navToggle.querySelector('i');
-        if (navMenu.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-xmark');
-        } else {
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
-        }
+        const isOpen = navMenu.classList.toggle('active');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 }
 
-// Close mobile menu when a link is clicked
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('active');
-        const icon = navToggle.querySelector('i');
-        if (icon) {
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
-        }
+        navToggle.setAttribute('aria-expanded', 'false');
     });
 });
 
 // ==========================================================================
 // Scroll Effects & Active Navigation Highlight
 // ==========================================================================
-const header = document.querySelector('.header');
-const sections = document.querySelectorAll('section');
+const sections = document.querySelectorAll('main section');
 
 window.addEventListener('scroll', () => {
-    // Header scrolled background appearance
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-
-    // Active link highlighting based on scroll position
     let current = '';
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= (sectionTop - 150)) {
+        if (window.scrollY >= (sectionTop - 160)) {
             current = section.getAttribute('id');
         }
     });
@@ -65,46 +43,6 @@ window.addEventListener('scroll', () => {
 
 // Set current year in footer
 document.getElementById('current-year').textContent = new Date().getFullYear();
-
-// ==========================================================================
-// Subtitle Typewriter Effect
-// ==========================================================================
-const typedTextSpan = document.querySelector('.typed-text');
-const textArray = ["Full-Stack Applications.", "Mobile Development.", "Problem Solving.", "AI Integrations."];
-const typingDelay = 100;
-const erasingDelay = 50;
-const newTextDelay = 2000;
-let textArrayIndex = 0;
-let charIndex = 0;
-
-function type() {
-    if (charIndex < textArray[textArrayIndex].length) {
-        if(!typedTextSpan.classList.contains("typing")) typedTextSpan.classList.add("typing");
-        typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-        charIndex++;
-        setTimeout(type, typingDelay);
-    } else {
-        typedTextSpan.classList.remove("typing");
-        setTimeout(erase, newTextDelay);
-    }
-}
-
-function erase() {
-    if (charIndex > 0) {
-        typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-        charIndex--;
-        setTimeout(erase, erasingDelay);
-    } else {
-        textArrayIndex++;
-        if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-        setTimeout(type, typingDelay + 500);
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    if(textArray.length) setTimeout(type, newTextDelay + 250);
-});
-
 
 // ==========================================================================
 // Interactive Case Study Modal System
@@ -215,15 +153,14 @@ function openCaseStudy(projectId) {
     `;
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Disable background scrolling
+    document.body.style.overflow = 'hidden';
 }
 
 function closeCaseStudy() {
     modal.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Enable background scrolling
+    document.body.style.overflow = 'auto';
 }
 
-// Close modal on Escape key press
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('active')) {
         closeCaseStudy();
